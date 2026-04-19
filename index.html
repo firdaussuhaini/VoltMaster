@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltMaster PRO</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #020617;
+  color: white;
+}
+
+.app {
+  max-width: 500px;
+  margin: auto;
+  padding: 15px;
+}
+
+h1 {
+  text-align: center;
+  color: #22c55e;
+}
+
+.sub {
+  text-align: center;
+  color: #94a3b8;
+  margin-bottom: 15px;
+}
+
+.badge {
+  text-align: center;
+  background: #22c55e;
+  color: black;
+  padding: 6px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.card {
+  background: #111827;
+  padding: 16px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #22c55e;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+p {
+  color: #22c55e;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>⚡ VoltMaster</h1>
+<div class="badge">PRO VERSION – FULL ACCESS</div>
+<p class="sub">Professional Electrical Toolkit</p>
+
+<div class="card">
+<h2>Ohm’s Law</h2>
+<input id="v" placeholder="Voltage">
+<input id="i" placeholder="Current">
+<button onclick="calcOhm()">Calculate</button>
+<p id="r1"></p>
+</div>
+
+<div class="card">
+<h2>Power</h2>
+<input id="pv" placeholder="Voltage">
+<input id="pi" placeholder="Current">
+<button onclick="calcPower()">Calculate</button>
+<p id="r2"></p>
+</div>
+
+<div class="card">
+<h2>Voltage Drop</h2>
+<input id="sv" placeholder="Supply Voltage">
+<input id="ca" placeholder="Current">
+<input id="rm" placeholder="Resistance">
+<input id="ln" placeholder="Length">
+<button onclick="calcVD()">Calculate</button>
+<p id="vdResult"></p>
+</div>
+
+<div class="card">
+<h2>Cable Size</h2>
+<input id="amp" placeholder="Current">
+<button onclick="calcCable()">Calculate</button>
+<p id="cbResult"></p>
+</div>
+
+<div class="card">
+<h2>MCB</h2>
+<input id="mcbCurrent" placeholder="Load Current">
+<button onclick="calcMCB()">Calculate</button>
+<p id="mcbResult"></p>
+</div>
+
+<div class="card">
+<h2>Load Estimation</h2>
+<input id="loadW" placeholder="Total Load (W)">
+<input id="loadV" value="240">
+<button onclick="calcLoad()">Calculate</button>
+<p id="loadResult"></p>
+</div>
+
+</div>
+
+<script>
+
+function calcOhm(){
+let V = parseFloat(document.getElementById("v").value);
+let I = parseFloat(document.getElementById("i").value);
+if(!V || !I){r1.innerHTML="Fill values"; return;}
+r1.innerHTML="R = "+(V/I).toFixed(2)+" Ω";
+}
+
+function calcPower(){
+let V = parseFloat(document.getElementById("pv").value);
+let I = parseFloat(document.getElementById("pi").value);
+if(!V || !I){r2.innerHTML="Fill values"; return;}
+r2.innerHTML="P = "+(V*I).toFixed(2)+" W";
+}
+
+function calcVD(){
+let V = parseFloat(document.getElementById("sv").value);
+let I = parseFloat(document.getElementById("ca").value);
+let R = parseFloat(document.getElementById("rm").value);
+let L = parseFloat(document.getElementById("ln").value);
+if(!V || !I || !R || !L){vdResult.innerHTML="Fill all fields"; return;}
+let d = I * R * L;
+vdResult.innerHTML="Drop = "+d.toFixed(2)+" V<br>Final = "+(V-d).toFixed(2)+" V";
+}
+
+function calcCable(){
+let A = parseFloat(document.getElementById("amp").value);
+if(!A){cbResult.innerHTML="Enter current"; return;}
+let r =
+A<=10?"1.5 mm²":
+A<=16?"2.5 mm²":
+A<=25?"4 mm²":
+A<=32?"6 mm²":
+A<=40?"10 mm²":
+"16 mm²+";
+cbResult.innerHTML="Cable = "+r;
+}
+
+function calcMCB(){
+let I = parseFloat(document.getElementById("mcbCurrent").value);
+if(!I){mcbResult.innerHTML="Enter current"; return;}
+let safe = I * 1.25;
+let r =
+safe<=6?"6A":
+safe<=10?"10A":
+safe<=16?"16A":
+safe<=20?"20A":
+safe<=32?"32A":
+safe<=40?"40A":
+"63A+";
+mcbResult.innerHTML="MCB = "+r;
+}
+
+function calcLoad(){
+let P = parseFloat(document.getElementById("loadW").value);
+let V = parseFloat(document.getElementById("loadV").value);
+if(!P || !V){loadResult.innerHTML="Fill values"; return;}
+let I = P / V;
+loadResult.innerHTML="Current = "+I.toFixed(2)+" A";
+}
+
+</script>
+
+</body>
+</html>
